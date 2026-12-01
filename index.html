@@ -16,9 +16,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 <a class="skip" href="#request">Skip to the request form</a>
 
 <header class="mast">
@@ -35,8 +38,8 @@
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
+<main id="main">
+  <section class="hero" data-reveal>
     <div class="wrap">
       <div class="hero-grid">
         <div>
@@ -44,19 +47,21 @@
           <h1>Your app, website, code or report, built properly and explained before you submit it.</h1>
           <p class="lede">We build college projects for students: Android and Flutter apps, websites, programming assignments, and the synopsis, slides and report that go with them. We keep the list short so every project gets real attention.</p>
           <div class="actions">
-            <a class="btn" href="#request">Send a project request</a>
+            <a class="btn btn-magnetic" href="#request">Send a project request</a>
             <a class="link" href="#services">See what each service includes</a>
           </div>
         </div>
-        <div class="hero-note">
-          <img src="assets/hand/limited.svg" alt="Handwritten note: limited slots each month, ask early" width="300">
+        <div class="hero-stage">
+          <div class="hero-note" data-write>
+            <img src="assets/hand/limited.svg" alt="Handwritten note: limited slots each month, ask early" width="300">
+          </div>
         </div>
       </div>
       <p class="status"><strong>Requests open.</strong> Limited slots each month. Every request is read before we say yes.</p>
     </div>
   </section>
 
-  <section class="block" id="services">
+  <section class="block" id="services" data-reveal>
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">01 &middot; Services</p>
@@ -66,8 +71,8 @@
         </div>
       </div>
       <ol class="ledger">
-        <li>
-          <div class="tag"><span class="num">01</span><img src="assets/hand/app.svg" alt="Handwritten: app" height="40"></div>
+        <li data-tilt>
+          <div class="tag" data-write><span class="num">01</span><img src="assets/hand/app.svg" alt="Handwritten: app" height="40"></div>
           <div>
             <h3>App development</h3>
             <p>Android and cross-platform apps for mini and major projects. Login, local or cloud database, clean screens and a build you can install on your own phone.</p>
@@ -77,8 +82,8 @@
             <dt>You get</dt><dd>Full source, an installable APK, setup steps and screenshots for your report</dd>
           </dl>
         </li>
-        <li>
-          <div class="tag"><span class="num">02</span><img src="assets/hand/web.svg" alt="Handwritten: web" height="40"></div>
+        <li data-tilt>
+          <div class="tag" data-write><span class="num">02</span><img src="assets/hand/web.svg" alt="Handwritten: web" height="40"></div>
           <div>
             <h3>Web development</h3>
             <p>Websites and web apps with a real backend: admin panels, booking and management systems, portfolios and dashboards. Responsive on phone and laptop.</p>
@@ -88,8 +93,8 @@
             <dt>You get</dt><dd>Source, database file, a live link on a free host if you want one, setup steps</dd>
           </dl>
         </li>
-        <li>
-          <div class="tag"><span class="num">03</span><img src="assets/hand/code.svg" alt="Handwritten: code" height="40"></div>
+        <li data-tilt>
+          <div class="tag" data-write><span class="num">03</span><img src="assets/hand/code.svg" alt="Handwritten: code" height="40"></div>
           <div>
             <h3>Programming projects</h3>
             <p>Lab programs, console applications and mini projects. Data structures, file handling, OOP, DBMS and small games, written the way your syllabus expects.</p>
@@ -99,8 +104,8 @@
             <dt>You get</dt><dd>Commented code, sample input and output, and a short note on how each program works</dd>
           </dl>
         </li>
-        <li>
-          <div class="tag"><span class="num">04</span><img src="assets/hand/docs.svg" alt="Handwritten: docs" height="40"></div>
+        <li data-tilt>
+          <div class="tag" data-write><span class="num">04</span><img src="assets/hand/docs.svg" alt="Handwritten: docs" height="40"></div>
           <div>
             <h3>Synopsis, PPT and documentation</h3>
             <p>A synopsis for topic approval, a full project report with DFD, ER and use case diagrams, and slides for reviews and the viva. In your college's format when you share it.</p>
@@ -114,7 +119,7 @@
     </div>
   </section>
 
-  <section class="block" id="handover">
+  <section class="block" id="handover" data-reveal>
     <div class="wrap">
       <div class="split">
         <p class="eyebrow">02 &middot; Handover</p>
@@ -130,7 +135,7 @@
           </ul>
         </div>
         <div class="aside">
-          <img src="assets/hand/explain.svg" alt="Handwritten note: we explain every line before handover" width="220">
+          <div data-write><img src="assets/hand/explain.svg" alt="Handwritten note: we explain every line before handover" width="220"></div>
           <p>You should be able to run your project and explain it in your own words. That matters more in a viva than any feature.</p>
           <p>Ask as many questions as you need during the walkthrough.</p>
         </div>
@@ -138,7 +143,7 @@
     </div>
   </section>
 
-  <section class="block" id="process">
+  <section class="block" id="process" data-reveal>
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">03 &middot; Process</p>
@@ -147,17 +152,13 @@
           <p class="intro">The second step is where we decide together. If your scope or deadline does not fit, we say so then, before any work starts.</p>
         </div>
       </div>
-      <figure style="margin:0">
+      <figure class="process-figure" style="margin:0">
         <div class="diagram-container">
 <svg viewBox="0 128 1200 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="process-title process-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
 <title id="process-title">How a request becomes a project</title>
 <desc id="process-desc">Five stages from request to handover; the scope and quote stage is where a project is accepted or declined.</desc>
+<g data-step="s1">
 <rect data-role="rail" data-step="s1" data-index="1" x="40" y="240" width="224" height="48" fill="#1B1B1F0D"/>
-<rect data-role="rail" data-step="s2" data-index="2" data-focal="true" x="264" y="240" width="224" height="48" fill="#E5E8F6"/>
-<line x1="264" y1="240.5" x2="488" y2="240.5" stroke="#2B40B0" stroke-width="1"/><line x1="264" y1="287.5" x2="488" y2="287.5" stroke="#2B40B0" stroke-width="1"/>
-<rect data-role="rail" data-step="s3" data-index="3" x="488" y="240" width="224" height="48" fill="#1B1B1F0D"/>
-<rect data-role="rail" data-step="s4" data-index="4" x="712" y="240" width="224" height="48" fill="#1B1B1F17"/>
-<rect data-role="rail" data-step="s5" data-index="5" x="936" y="240" width="224" height="48" fill="#1B1B1F0D"/>
 <text data-role="number" data-step="s1" x="152" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#5D5B56">01</text>
 <line x1="152" y1="184" x2="152" y2="220" stroke="#B9B6AE" stroke-width="1"/>
 <circle data-role="medallion" data-step="s1" cx="152" cy="264" r="36" fill="#F4F1EA" stroke="#1B1B1F" stroke-width="1"/>
@@ -165,6 +166,11 @@
 <text x="152" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#1B1B1F">Request</text>
 <text x="152" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">Fill the form with your</text>
 <text x="152" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">topic, stack and deadline</text>
+</g>
+<g data-step="s2" data-focal="true">
+<rect data-role="rail" data-step="s2" data-index="2" data-focal="true" x="264" y="240" width="224" height="48" fill="#E5E8F6"/>
+<line x1="264" y1="240.5" x2="488" y2="240.5" stroke="#2B40B0" stroke-width="1"/>
+<line x1="264" y1="287.5" x2="488" y2="287.5" stroke="#2B40B0" stroke-width="1"/>
 <text data-role="number" data-step="s2" x="376" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#2B40B0">02</text>
 <line x1="376" y1="184" x2="376" y2="220" stroke="#2B40B0" stroke-width="1"/>
 <circle data-role="medallion" data-step="s2" data-focal="true" cx="376" cy="264" r="36" fill="#E5E8F6" stroke="#2B40B0" stroke-width="1"/>
@@ -172,6 +178,9 @@
 <text x="376" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#2B40B0">Scope and quote</text>
 <text x="376" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">We agree what is in and</text>
 <text x="376" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">out, then send a quote</text>
+</g>
+<g data-step="s3">
+<rect data-role="rail" data-step="s3" data-index="3" x="488" y="240" width="224" height="48" fill="#1B1B1F0D"/>
 <text data-role="number" data-step="s3" x="600" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#5D5B56">03</text>
 <line x1="600" y1="184" x2="600" y2="220" stroke="#B9B6AE" stroke-width="1"/>
 <circle data-role="medallion" data-step="s3" cx="600" cy="264" r="36" fill="#F4F1EA" stroke="#1B1B1F" stroke-width="1"/>
@@ -179,6 +188,9 @@
 <text x="600" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#1B1B1F">Build</text>
 <text x="600" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">Work happens in small</text>
 <text x="600" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">parts you can check</text>
+</g>
+<g data-step="s4">
+<rect data-role="rail" data-step="s4" data-index="4" x="712" y="240" width="224" height="48" fill="#1B1B1F17"/>
 <text data-role="number" data-step="s4" x="824" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#5D5B56">04</text>
 <line x1="824" y1="184" x2="824" y2="220" stroke="#B9B6AE" stroke-width="1"/>
 <circle data-role="medallion" data-step="s4" cx="824" cy="264" r="36" fill="#F4F1EA" stroke="#1B1B1F" stroke-width="1"/>
@@ -186,6 +198,9 @@
 <text x="824" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#1B1B1F">Test and fix</text>
 <text x="824" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">Run on your machine,</text>
 <text x="824" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">changes in agreed rounds</text>
+</g>
+<g data-step="s5">
+<rect data-role="rail" data-step="s5" data-index="5" x="936" y="240" width="224" height="48" fill="#1B1B1F0D"/>
 <text data-role="number" data-step="s5" x="1048" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#5D5B56">05</text>
 <line x1="1048" y1="184" x2="1048" y2="220" stroke="#B9B6AE" stroke-width="1"/>
 <circle data-role="medallion" data-step="s5" cx="1048" cy="264" r="36" fill="#F4F1EA" stroke="#1B1B1F" stroke-width="1"/>
@@ -193,6 +208,7 @@
 <text x="1048" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#1B1B1F">Handover</text>
 <text x="1048" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">Code, files and a</text>
 <text x="1048" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">walkthrough of each part</text>
+</g>
 </svg>
         </div>
         <ol class="steps-list" aria-label="Process steps">
@@ -206,7 +222,7 @@
     </div>
   </section>
 
-  <section class="block" id="limited">
+  <section class="block" id="limited" data-reveal>
     <div class="wrap">
       <div class="limited">
         <p class="eyebrow">04 &middot; Why limited</p>
@@ -216,13 +232,13 @@
         <div>
           <p>This is a small, student-run service, not a project factory. Taking fewer projects means each one is built from scratch, tested on a real machine and explained properly.</p>
           <p>So we accept a limited number of projects each month. When the slots are full, we tell you straight away instead of taking your request and rushing it.</p>
-          <div class="pen" style="margin-top:24px"><img src="assets/hand/scope.svg" alt="Handwritten note: small scope, done properly" width="260"></div>
+          <div class="pen" style="margin-top:24px" data-write><img src="assets/hand/scope.svg" alt="Handwritten note: small scope, done properly" width="260"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="pricing">
+  <section class="block" id="pricing" data-reveal>
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">05 &middot; Pricing and terms</p>
@@ -243,44 +259,44 @@
     </div>
   </section>
 
-  <section class="block request" id="request">
+  <section class="block request" id="request" data-reveal>
     <div class="wrap">
       <div class="form-grid">
         <div class="form-side">
           <p class="eyebrow">06 &middot; Request</p>
           <h2 style="margin-top:16px">Tell us about your project.</h2>
-          <div class="pen"><img src="assets/hand/start.svg" alt="Handwritten: start here" width="150"></div>
+          <div class="pen" data-write><img src="assets/hand/start.svg" alt="Handwritten: start here" width="150"></div>
           <p>Fields marked <span class="req">*</span> are needed so we can reach you. The more detail you give, the more accurate the quote.</p>
-          <p><img src="assets/hand/reply.svg" alt="Handwritten note: we read every request ourselves" width="260" style="margin-top:8px"></p>
+          <p data-write><img src="assets/hand/reply.svg" alt="Handwritten note: we read every request ourselves" width="260" style="margin-top:8px"></p>
         </div>
 
         <form id="request-form" novalidate>
           <p class="legend">Your details</p>
           <div class="field">
             <label for="f-name">Full name <span class="req">*</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+            <input id="f-name" aria-required="true" name="name" type="text" autocomplete="name" required maxlength="80">
             <span class="err" aria-live="polite"></span>
           </div>
           <div class="field">
             <label for="f-phone">Phone or WhatsApp <span class="req">*</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91 98xxx xxxxx" maxlength="20">
+            <input id="f-phone" aria-required="true" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91 98xxx xxxxx" maxlength="20">
             <span class="err" aria-live="polite"></span>
           </div>
           <div class="field">
             <label for="f-email">Email <span class="req">*</span></label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120">
+            <input id="f-email" aria-required="true" name="email" type="email" autocomplete="email" required maxlength="120">
             <span class="err" aria-live="polite"></span>
           </div>
           <div class="field">
             <label for="f-college">College and course <span class="req">*</span></label>
-            <input id="f-college" name="college_course" type="text" required placeholder="e.g. B.Tech CSE, 2nd year" maxlength="120">
+            <input id="f-college" aria-required="true" name="college_course" type="text" required placeholder="e.g. B.Tech CSE, 2nd year" maxlength="120">
             <span class="err" aria-live="polite"></span>
           </div>
 
           <p class="legend">Your project</p>
           <div class="field">
             <label for="f-service">Service <span class="req">*</span></label>
-            <select id="f-service" name="service" required>
+            <select id="f-service" aria-required="true" name="service" required>
               <option value="">Choose one</option>
               <option>App development</option>
               <option>Web development</option>
@@ -298,11 +314,11 @@
           </div>
           <div class="field full">
             <label for="f-desc">Describe the project <span class="req">*</span></label>
-            <textarea id="f-desc" name="description" required maxlength="4000" placeholder="What should it do? Any features, pages or modules your teacher asked for? Paste guidelines if you have them."></textarea>
+            <textarea id="f-desc" aria-required="true" name="description" required maxlength="4000" placeholder="What should it do? Any features, pages or modules your teacher asked for? Paste guidelines if you have them."></textarea>
             <span class="err" aria-live="polite"></span>
           </div>
           <fieldset class="field full" id="f-langs" aria-labelledby="langs-label">
-            <div class="lang-head">
+            <div class="lang-head" data-write>
               <span class="label" id="langs-label">Languages and tech <span class="hint">select one or more</span></span>
               <img src="assets/hand/pick.svg" alt="Handwritten note: pick as many as you need" height="36">
             </div>
@@ -346,7 +362,7 @@
             <h3></h3><p></p>
           </div>
           <div class="submit-row">
-            <button class="btn" type="submit" id="f-submit">Send request</button>
+            <button class="btn btn-magnetic" type="submit" id="f-submit">Send request</button>
             <p>Your request goes straight to our inbox. We use your details only to reply about this project.</p>
           </div>
         </form>
@@ -354,7 +370,7 @@
     </div>
   </section>
 
-  <section class="block faq" id="faq">
+  <section class="block faq" id="faq" data-reveal>
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">07 &middot; Questions</p>
@@ -372,7 +388,7 @@
     </div>
   </section>
 
-  <section class="block" id="contact">
+  <section class="block" id="contact" data-reveal>
     <div class="wrap">
       <div class="contact-grid">
         <p class="eyebrow">08 &middot; Contact</p>
@@ -389,7 +405,7 @@
         </dl>
         <div class="sign">
           <p>Every request is read by the person who will build it. Write to me directly any time.</p>
-          <img src="assets/hand/sign.svg" alt="Signature: Prafull Joshi" width="220">
+          <div data-write><img src="assets/hand/sign.svg" alt="Signature: Prafull Joshi" width="220"></div>
         </div>
       </div>
     </div>
@@ -402,6 +418,7 @@
     <span><a href="https://github.com/PrafullJ0shi/uu-project-hub">Source on GitHub</a></span>
   </div>
 </footer>
-<script src="assets/form.js" defer></script>
+<script src="js/form.js" defer></script>
+<script src="js/effects.js" defer></script>
 </body>
 </html>

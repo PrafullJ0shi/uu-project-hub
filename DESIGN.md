@@ -68,3 +68,26 @@ an ordered list, so the page never scrolls sideways.
 Plain, direct English. Short sentences. No em dashes, no emoji, no invented numbers,
 reviews, client counts or response time promises. Prices are quoted per project.
 "UU Project Hub" is the brand name only and is not expanded.
+
+## Files
+
+Tokens live in `css/tokens.css`, layout in `css/style.css`, motion in `css/motion.css`.
+The form is `js/form.js`. Pointer tilt, write-on, reveals and the magnetic button
+are `js/effects.js`, and they are not loaded by the form.
+
+## Motion
+
+Motion is an accent, not the structure of the page. It uses only `transform` and
+`opacity`, and it is off when the user has asked for reduced motion, or when
+JavaScript is missing (everything is visible by default).
+
+- Sections and the handover list fade in as they enter the viewport.
+- Handwritten notes clip in from the left, as if the line is being written.
+- On a fine pointer, the hero note and the service rows tilt a few degrees toward
+  the cursor, and the main buttons ease slightly toward it.
+- The process diagram's five stages enter in order. The "Scope and quote" stage
+  lifts once, because that is the decision point.
+
+There is no glow, no multi-hue gradient, and no shadow. Pointer effects are off
+on touch screens and on viewports narrower than 720px, so the form and the
+layout stay quick on a phone.

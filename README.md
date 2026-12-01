@@ -41,20 +41,41 @@ server or database.
 - Validation runs in the browser before sending: phone numbers need 10 to 15 digits, emails
   must be well formed, and the deadline cannot be in the past.
 
-The endpoint is set at the top of [`assets/form.js`](assets/form.js). FormSubmit asks the
+The endpoint is set at the top of [`js/form.js`](js/form.js). FormSubmit asks the
 inbox owner to confirm the address once, on the first submission, before it forwards anything.
 
 ## Project layout
 
 ```
 index.html            the whole site
-assets/style.css      tokens, type and spacing scales from DESIGN.md
-assets/form.js        validation and FormSubmit request
+css/tokens.css        colour, type, space and motion tokens from DESIGN.md
+css/style.css         layout, form and responsive rules
+css/motion.css        3D tilt, write-on, scroll reveals (honours reduced motion)
+js/form.js            validation and the FormSubmit request
+js/effects.js         pointer tilt, magnetic buttons, write-on and reveals
 assets/hand/          handwritten notes and signature (SVG)
 assets/img/           banner, social preview, favicon
 diagrams/process.html the process diagram as a standalone figure
 DESIGN.md             design decisions, written before the code
 ```
+
+## Motion
+
+The page uses CSS 3D and a little JavaScript for a hero and service-row tilt,
+handwriting that writes itself, scroll-triggered reveals, a magnetic send
+button, and a staged process diagram. All of it is transform and opacity only,
+and it turns off when `prefers-reduced-motion` is set, or on a touch screen.
+
+## Hugging Face Space
+
+The same static site is ready to publish as a Hugging Face Space (`sdk: static`).
+The Space cannot be created from this box yet, because no Hugging Face token is
+logged in. Once a token is available (as a secret named `HF_TOKEN`), the Space
+will be published as `PrafullJ0shi/uu-project-hub` if that is the Hugging Face
+username, and the live Space link will be added here.
+
+FormSubmit activation is per domain. The GitHub Pages form and the Space form
+each need their own "Activate Form" click in the inbox.
 
 ## Design
 

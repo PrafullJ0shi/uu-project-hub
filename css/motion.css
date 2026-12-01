@@ -1,0 +1,201 @@
+/* 3D and motion. Default state is fully visible (no-JS and reduced motion).
+   When html.motion-on is set, elements start hidden and enter on scroll.
+   All motion uses transform and opacity only. */
+
+.btn,
+.link,
+.nav a,
+.chip span,
+input,
+select,
+textarea {
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+/* Scroll reveals */
+.motion-on [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--t-med) var(--ease),
+    transform var(--t-med) var(--ease);
+}
+
+.motion-on [data-reveal].is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-on .checklist li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--t-med) var(--ease),
+    transform var(--t-med) var(--ease);
+}
+
+.motion-on .split.is-inview .checklist li {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-on .split.is-inview .checklist li:nth-child(1) { transition-delay: 40ms; }
+.motion-on .split.is-inview .checklist li:nth-child(2) { transition-delay: 80ms; }
+.motion-on .split.is-inview .checklist li:nth-child(3) { transition-delay: 120ms; }
+.motion-on .split.is-inview .checklist li:nth-child(4) { transition-delay: 160ms; }
+.motion-on .split.is-inview .checklist li:nth-child(5) { transition-delay: 200ms; }
+.motion-on .split.is-inview .checklist li:nth-child(6) { transition-delay: 240ms; }
+
+/* Handwriting writes itself with a left-to-right clip. */
+.motion-on [data-write] img {
+  clip-path: inset(0 100% 0 0);
+}
+
+.motion-on [data-write].is-written img {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--t-write) var(--ease);
+}
+
+/* Hero: the note sits on a shallow 3D plane; JS adds pointer tilt. */
+.hero-stage {
+  perspective: 800px;
+}
+
+.hero-note {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Service rows tilt on a pointer (JS). A hairline lift, no shadow. */
+.ledger li[data-tilt] {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.ledger li[data-tilt].is-tilting {
+  z-index: 1;
+  background: var(--paper);
+}
+
+/* Magnetic CTA: JS translates the button toward the pointer. */
+.btn-magnetic {
+  will-change: transform;
+}
+
+/* Process diagram: stages enter in order, focal stage last and held. */
+.motion-on .process-figure g[data-step] {
+  opacity: 0;
+}
+
+.motion-on .process-figure.is-inview g[data-step="s1"] {
+  animation: step-in var(--t-med) var(--ease) 0ms both;
+}
+
+.motion-on .process-figure.is-inview g[data-step="s2"] {
+  animation:
+    step-in var(--t-med) var(--ease) 140ms both,
+    focal-lift 1.8s var(--ease) 700ms both;
+}
+
+.motion-on .process-figure.is-inview g[data-step="s3"] {
+  animation: step-in var(--t-med) var(--ease) 280ms both;
+}
+
+.motion-on .process-figure.is-inview g[data-step="s4"] {
+  animation: step-in var(--t-med) var(--ease) 420ms both;
+}
+
+.motion-on .process-figure.is-inview g[data-step="s5"] {
+  animation: step-in var(--t-med) var(--ease) 560ms both;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes focal-lift {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  45% {
+    transform: translateY(-4px);
+  }
+}
+
+.motion-on .steps-list li {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--t-med) var(--ease),
+    transform var(--t-med) var(--ease);
+}
+
+.motion-on .process-figure.is-inview .steps-list li {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-on .process-figure.is-inview .steps-list li:nth-child(1) { transition-delay: 0ms; }
+.motion-on .process-figure.is-inview .steps-list li:nth-child(2) { transition-delay: 80ms; }
+.motion-on .process-figure.is-inview .steps-list li:nth-child(3) { transition-delay: 160ms; }
+.motion-on .process-figure.is-inview .steps-list li:nth-child(4) { transition-delay: 240ms; }
+.motion-on .process-figure.is-inview .steps-list li:nth-child(5) { transition-delay: 320ms; }
+
+.notice.show {
+  animation: notice-in var(--t-med) var(--ease) both;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .motion-on [data-reveal],
+  .motion-on [data-reveal].is-inview,
+  .motion-on .checklist li,
+  .motion-on .split.is-inview .checklist li,
+  .motion-on .process-figure g[data-step],
+  .motion-on .steps-list li,
+  .motion-on .process-figure.is-inview .steps-list li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion-on [data-write] img,
+  .motion-on [data-write].is-written img {
+    clip-path: none;
+  }
+}
