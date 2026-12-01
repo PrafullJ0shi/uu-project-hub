@@ -120,18 +120,30 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     })
-      .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; })
+          .then(function (data) { return { ok: res.ok, status: res.status, data: data }; });
+      })
       .then(function (result) {
         var ok = result.ok && (result.data.success === true || result.data.success === 'true');
-        if (!ok) throw new Error(result.data && result.data.message ? result.data.message : 'Send failed');
+        if (!ok) {
+          var e = new Error(result.data && result.data.message ? result.data.message : 'Send failed');
+          e.status = result.status;
+          throw e;
+        }
         form.reset();
         if (other) other.hidden = true;
         show('ok', 'Request sent. Thank you, ' + payload.name.split(' ')[0] + '.',
           'It is in our inbox now. We read every request and reply on your email or WhatsApp with next steps.');
       })
-      .catch(function () {
-        show('error', 'That did not go through.',
-          'Please try again in a minute, or email prafulljoshi92@gmail.com with the same details.');
+      .catch(function (err) {
+        if (err && err.status >= 500) {
+          show('error', 'We could not confirm delivery.',
+            'The mail service did not reply properly. Your request may still arrive, but to be safe, email prafulljoshi92@gmail.com with the same details.');
+        } else {
+          show('error', 'That did not go through.',
+            'Please try again in a minute, or email prafulljoshi92@gmail.com with the same details.');
+        }
       })
       .then(function () {
         clearTimeout(slow);
