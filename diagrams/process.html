@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How a request becomes a project</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#F4F1EA;color:#1B1B1F;padding:48px 32px}
+.frame{max-width:1200px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5D5B56;margin-bottom:8px}
+h1{font-family:'Fraunces',serif;font-weight:400;font-size:28px;margin-bottom:24px}
+.diagram-container{width:100%;overflow-x:auto}
+svg{width:100%;min-width:1200px;display:block}
+@media print{.diagram-container{overflow-x:visible} svg{min-width:0}}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Steps · UU Project Hub</p>
+<h1>How a request becomes a project</h1>
+<div class="diagram-container">
+<svg viewBox="0 128 1200 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="process-title process-desc" font-family="'IBM Plex Sans', system-ui, sans-serif">
+<title id="process-title">How a request becomes a project</title>
+<desc id="process-desc">Five stages from request to handover; the scope and quote stage is where a project is accepted or declined.</desc>
+<rect data-role="rail" data-step="s1" data-index="1" x="40" y="240" width="224" height="48" fill="#1B1B1F0D"/>
+<rect data-role="rail" data-step="s2" data-index="2" data-focal="true" x="264" y="240" width="224" height="48" fill="#E5E8F6"/>
+<line x1="264" y1="240.5" x2="488" y2="240.5" stroke="#2B40B0" stroke-width="1"/><line x1="264" y1="287.5" x2="488" y2="287.5" stroke="#2B40B0" stroke-width="1"/>
+<rect data-role="rail" data-step="s3" data-index="3" x="488" y="240" width="224" height="48" fill="#1B1B1F0D"/>
+<rect data-role="rail" data-step="s4" data-index="4" x="712" y="240" width="224" height="48" fill="#1B1B1F17"/>
+<rect data-role="rail" data-step="s5" data-index="5" x="936" y="240" width="224" height="48" fill="#1B1B1F0D"/>
+<text data-role="number" data-step="s1" x="152" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#5D5B56">01</text>
+<line x1="152" y1="184" x2="152" y2="220" stroke="#B9B6AE" stroke-width="1"/>
+<circle data-role="medallion" data-step="s1" cx="152" cy="264" r="36" fill="#F4F1EA" stroke="#1B1B1F" stroke-width="1"/>
+<g aria-hidden="true" transform="translate(140,252)" fill="none" stroke="#1B1B1F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /></g>
+<text x="152" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#1B1B1F">Request</text>
+<text x="152" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">Fill the form with your</text>
+<text x="152" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">topic, stack and deadline</text>
+<text data-role="number" data-step="s2" x="376" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#2B40B0">02</text>
+<line x1="376" y1="184" x2="376" y2="220" stroke="#2B40B0" stroke-width="1"/>
+<circle data-role="medallion" data-step="s2" data-focal="true" cx="376" cy="264" r="36" fill="#E5E8F6" stroke="#2B40B0" stroke-width="1"/>
+<g aria-hidden="true" transform="translate(364,252)" fill="none" stroke="#2B40B0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></g>
+<text x="376" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#2B40B0">Scope and quote</text>
+<text x="376" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">We agree what is in and</text>
+<text x="376" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">out, then send a quote</text>
+<text data-role="number" data-step="s3" x="600" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#5D5B56">03</text>
+<line x1="600" y1="184" x2="600" y2="220" stroke="#B9B6AE" stroke-width="1"/>
+<circle data-role="medallion" data-step="s3" cx="600" cy="264" r="36" fill="#F4F1EA" stroke="#1B1B1F" stroke-width="1"/>
+<g aria-hidden="true" transform="translate(588,252)" fill="none" stroke="#1B1B1F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5l-5 5" /><path d="M12 19l7 0" /></g>
+<text x="600" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#1B1B1F">Build</text>
+<text x="600" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">Work happens in small</text>
+<text x="600" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">parts you can check</text>
+<text data-role="number" data-step="s4" x="824" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#5D5B56">04</text>
+<line x1="824" y1="184" x2="824" y2="220" stroke="#B9B6AE" stroke-width="1"/>
+<circle data-role="medallion" data-step="s4" cx="824" cy="264" r="36" fill="#F4F1EA" stroke="#1B1B1F" stroke-width="1"/>
+<g aria-hidden="true" transform="translate(812,252)" fill="none" stroke="#1B1B1F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8.04l-12.122 12.124a2.857 2.857 0 1 1 -4.041 -4.04l12.122 -12.124" /><path d="M7 13h8" /><path d="M19 15l1.5 1.6a2 2 0 1 1 -3 0l1.5 -1.6" /><path d="M15 3l6 6" /></g>
+<text x="824" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#1B1B1F">Test and fix</text>
+<text x="824" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">Run on your machine,</text>
+<text x="824" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">changes in agreed rounds</text>
+<text data-role="number" data-step="s5" x="1048" y="164" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="0.14em" fill="#5D5B56">05</text>
+<line x1="1048" y1="184" x2="1048" y2="220" stroke="#B9B6AE" stroke-width="1"/>
+<circle data-role="medallion" data-step="s5" cx="1048" cy="264" r="36" fill="#F4F1EA" stroke="#1B1B1F" stroke-width="1"/>
+<g aria-hidden="true" transform="translate(1036,252)" fill="none" stroke="#1B1B1F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l18 0" /><path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8" /></g>
+<text x="1048" y="360" text-anchor="middle" font-size="16" font-weight="600" fill="#1B1B1F">Handover</text>
+<text x="1048" y="388" text-anchor="middle" font-size="13" fill="#5D5B56">Code, files and a</text>
+<text x="1048" y="408" text-anchor="middle" font-size="13" fill="#5D5B56">walkthrough of each part</text>
+</svg>
+</div>
+</div>
+</body>
+</html>
