@@ -89,19 +89,20 @@
     var v = function (name) { return form.elements[name].value.trim(); };
     var title = v('project_title');
 
+    // Plain lowercase keys: FormSubmit rejects some characters in field names.
     var payload = {
-      'Name': v('name'),
-      'Phone / WhatsApp': v('phone'),
-      'Email': v('email'),
-      'College and course': v('college_course'),
-      'Service': v('service'),
-      'Project title': title || '(not given)',
-      'Description': v('description'),
-      'Languages and tech': tech.length ? tech.join(', ') : '(not chosen)',
-      'Other tech': v('other_tech') || '-',
-      'Deadline': v('deadline') || '(not given)',
-      'Budget range': v('budget') || 'Prefer to discuss',
-      'Sent from': window.location.href.split('#')[0],
+      name: v('name'),
+      phone_whatsapp: v('phone'),
+      email: v('email'),
+      college_course: v('college_course'),
+      service: v('service'),
+      project_title: title || '(not given)',
+      description: v('description'),
+      languages_tech: tech.length ? tech.join(', ') : '(not chosen)',
+      other_tech: v('other_tech') || '-',
+      deadline: v('deadline') || '(not given)',
+      budget: v('budget') || 'Prefer to discuss',
+      sent_from: window.location.href.split('#')[0],
       _subject: 'UU Project Hub request: ' + v('service') + ' from ' + v('name') + (title ? ' (' + title + ')' : ''),
       _replyto: v('email'),
       _template: 'table',
@@ -111,6 +112,8 @@
 
     button.disabled = true;
     button.textContent = 'Sending...';
+    // The mail service can take a while to answer; say so instead of looking stuck.
+    var slow = setTimeout(function () { button.textContent = 'Still sending, please wait...'; }, 6000);
 
     fetch(ENDPOINT, {
       method: 'POST',
@@ -123,7 +126,7 @@
         if (!ok) throw new Error(result.data && result.data.message ? result.data.message : 'Send failed');
         form.reset();
         if (other) other.hidden = true;
-        show('ok', 'Request sent. Thank you, ' + payload['Name'].split(' ')[0] + '.',
+        show('ok', 'Request sent. Thank you, ' + payload.name.split(' ')[0] + '.',
           'It is in our inbox now. We read every request and reply on your email or WhatsApp with next steps.');
       })
       .catch(function () {
@@ -131,6 +134,7 @@
           'Please try again in a minute, or email prafulljoshi92@gmail.com with the same details.');
       })
       .then(function () {
+        clearTimeout(slow);
         button.disabled = false;
         button.textContent = 'Send request';
       });
